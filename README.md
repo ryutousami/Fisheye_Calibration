@@ -15,7 +15,7 @@ This project provides a set of Python scripts for calibrating single and stereo 
 1.  **Clone the repository:**
 
     ```bash
-    git clone https://github.com/usamiryuto/Fisheye_Calibration.git
+    git clone https://github.com/ryutousami/Fisheye_Calibration.git
     cd Fisheye_Calibration
     ```
 
@@ -49,7 +49,9 @@ This will generate a ChArUco board image named `ChArUco_5x5_3cm.png` in the proj
 
 ### 2. Calibrate a Single Fisheye Camera
 
-1.  Place your calibration images in a directory (e.g., `src/checker/VRcam`).
+1.  **Prepare Calibration Images:**
+    *   It is recommended to extract frames from a video to get a good set of calibration images. You can use a script to extract frames from a video file (e.g., `.mp4`).
+    *   Place your calibration images in a directory (e.g., `src/checker/VRcam`).
 2.  Update the `images` variable in `src/checker/calibrate.py` to point to your calibration images.
 3.  Run the calibration script:
 
@@ -61,7 +63,9 @@ The script will output the camera matrix (K) and distortion coefficients (D).
 
 ### 3. Calibrate a Stereo Fisheye Camera
 
-1.  Place your stereo calibration images in a directory (e.g., `src/checker/images`).
+1.  **Prepare Calibration Images:**
+    *   Similar to the single camera calibration, it is recommended to extract frames from a video.
+    *   Place your stereo calibration images in a directory (e.g., `src/checker/images`).
 2.  Update the `image_folder` variable in `src/checker/stereo_calibrate.py` to point to your calibration images.
 3.  Run the stereo calibration script:
 
@@ -105,8 +109,7 @@ The undistorted image will be saved in the `undistortLR` directory.
 │       └── undistort.py
 ├── .gitignore
 ├── README.md
-├── requirements.txt
-└── setup.py
+└── requirements.txt
 ```
 
 ## Dependencies
